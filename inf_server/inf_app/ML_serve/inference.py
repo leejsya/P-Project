@@ -8,7 +8,7 @@ from torchvision.transforms import v2
 from torchvision.models import resnet18
 
 # 모델 파라미터 경로
-MODEL_PATH = Path(settings.BASE_DIR) / 'model.pt'
+MODEL_PATH = Path(settings.BASE_DIR) / 'inf_app' / 'ML_serve' / 'model.pt'
 # 이미지 크기
 IMG_SIZE = 224
 # normalization을 위한 mean 값
@@ -61,5 +61,5 @@ def predict(image_file):
         logit = model(x)
         # probability 계산
         prob = torch.sigmoid(logit).item()
-        
+
     return prob

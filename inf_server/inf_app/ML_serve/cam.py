@@ -1,4 +1,4 @@
-from .inference import model, preprocess, device, IMG_SIZE
+from .inference import model, preprocess, device
 from pytorch_grad_cam import GradCAM
 from pytorch_grad_cam.utils.model_targets import BinaryClassifierOutputTarget
 from PIL import Image
