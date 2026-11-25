@@ -3,6 +3,7 @@ from pytorch_grad_cam import GradCAM
 from pytorch_grad_cam.utils.model_targets import BinaryClassifierOutputTarget
 from PIL import Image
 from io import BytesIO
+from pathlib import Path
 from django.core.files.base import ContentFile
 from matplotlib import colormaps
 import numpy as np
@@ -48,8 +49,12 @@ def generate_cam(image_file):
     # PNG 형식으로 buffer(메모리)에 저장
     Image.fromarray(heatmap).save(buffer, format='PNG')
 
+    # 입력 이미지 파일 이름 가져오기
+    img_name = Path(image_file.name).stem
     # .getvalue() : buffer에 기록된 PNG파일의 바이트 데이터를 꺼냄.
     # ContentFile() : 바이트 데이터를 Django 파일 객체로 감싸기.
     # name : 파일 이름
-    return ContentFile(buffer.getvalue(), name="heatmap.png")
+    # 업로드된 원본 파일명(확장자 제외) + "_heatmap.png"
+    # 예: benign_1.png -> benign_1_heatmap.png
+    return ContentFile(buffer.getvalue(), name=f"{img_name}_heatmap.png")
 
