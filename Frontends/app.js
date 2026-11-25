@@ -30,6 +30,9 @@
     historyList: $("history-list"),
     historyEmpty: $("history-empty"),
     refresh: $("refresh"),
+    savePrompt: $("save-prompt"),
+    saveYes: $("save-yes"),
+    saveNo: $("save-no"),
   };
 
   let selectedFile = null;
@@ -82,6 +85,19 @@
     setStatus("");
   }
 
+  function resetUpload() {
+    selectedFile = null;
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+
+    el.file.value = "";
+    el.preview.removeAttribute("src");
+    el.preview.hidden = true;
+    el.dzEmpty.hidden = false;
+    el.fileName.textContent = "선택된 파일 없음";
+    el.analyze.disabled = true;
+  }
+
   el.file.addEventListener("change", () => selectFile(el.file.files[0]));
 
   ["dragenter", "dragover"].forEach((type) =>
@@ -99,8 +115,9 @@
   el.dropzone.addEventListener("drop", (e) => selectFile(e.dataTransfer.files[0]));
 
   // ───────── 결과 표시 ─────────
-  function showResult(data) {
+  function showResult(data, { askSave = false } = {}) {
     currentId = data.id;
+    el.savePrompt.hidden = !askSave;
 
     const p = data.malignant_prob;
     const malignant = isMalignant(p);
@@ -125,6 +142,7 @@
 
   function resetResult() {
     currentId = null;
+    el.savePrompt.hidden = true;
     el.resultBody.hidden = true;
     el.resultEmpty.hidden = false;
   }
@@ -137,6 +155,9 @@
   async function analyze() {
     if (!selectedFile) return;
 
+    // 저장 여부에 답하지 않고 새로 분석하면 이전 결과는 저장한 것으로 처리
+    if (!el.savePrompt.hidden) el.savePrompt.hidden = true;
+
     setLoading(true);
     setStatus("분석 중입니다… 처음 요청은 조금 더 걸릴 수 있어요.");
 
@@ -148,9 +169,9 @@
       if (!res.ok) throw new Error(`서버 오류가 발생했어요. (${res.status})`);
 
       const data = await res.json();
-      showResult(data);
+      showResult(data, { askSave: true });
       setStatus("분석이 완료되었어요.", "ok");
-      loadHistory();
+      resetUpload();
     } catch (err) {
       setStatus(connectionMessage(err), "error");
     } finally {
@@ -246,6 +267,29 @@
   }
 
   el.refresh.addEventListener("click", loadHistory);
+
+  // ───────── 저장 여부 ─────────
+  el.saveYes.addEventListener("click", () => {
+    el.savePrompt.hidden = true;
+    setStatus("결과가 저장되었어요.", "ok");
+    loadHistory();
+  });
+
+  el.saveNo.addEventListener("click", async () => {
+    if (currentId == null) return;
+    el.saveNo.disabled = true;
+    try {
+      const res = await fetch(`${ENDPOINT}${currentId}/`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`삭제하지 못했어요. (${res.status})`);
+      resetResult();
+      setStatus("저장하지 않고 기록을 삭제했어요.", "ok");
+      loadHistory();
+    } catch (err) {
+      setStatus(connectionMessage(err), "error");
+    } finally {
+      el.saveNo.disabled = false;
+    }
+  });
 
   // ───────── 시작 ─────────
   loadHistory();

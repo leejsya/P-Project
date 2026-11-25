@@ -34,7 +34,7 @@
 
     /* ---------- 상단 ---------- */
     .hero {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+      background: var(--accent);
       color: #fff;
       padding: 56px 20px 96px;
       text-align: center;
@@ -149,6 +149,7 @@
     .status.error { color: var(--danger); }
 
     /* ---------- 결과 ---------- */
+    [hidden] { display: none !important; }
     .empty {
       min-height: 280px;
       display: flex;
@@ -224,6 +225,18 @@
       background: rgba(0, 0, 0, .35);
     }
     .meta { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+
+    .save-prompt {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f9fafb;
+    }
+    .save-prompt p { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+    .save-actions { display: flex; gap: 8px; }
+    .btn.outline { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn.outline:hover:not(:disabled) { background: #f3f4f6; }
 
     /* ---------- 기록 ---------- */
     .history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -351,6 +364,14 @@
           <div class="gauge"><div class="gauge-fill" id="gauge-fill"></div><div class="gauge-mark"></div></div>
         </div>
         <p class="meta" id="meta"></p>
+
+        <div class="save-prompt" id="save-prompt" hidden>
+          <p>이 분석 결과를 저장할까요?</p>
+          <div class="save-actions">
+            <button class="btn" id="save-yes" type="button">저장</button>
+            <button class="btn outline" id="save-no" type="button">저장 안 함</button>
+          </div>
+        </div>
       </div>
     </section>
 
