@@ -3,7 +3,7 @@
 
   // ───────── 설정 ─────────
   // 백엔드(Django) 주소. 백엔드 주소가 바뀌면 여기만 고치면 됩니다.
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = "";
   const ENDPOINT = `${API_BASE}/results/`;
 
   // ───────── 요소 ─────────
