@@ -1,0 +1,10 @@
+# cpu용 torch
+--extra-index-url https://download.pytorch.org/whl/cpu
+django
+djangorestframework
+pillow
+numpy
+matplotlib
+torch
+torchvision
+grad-cam
