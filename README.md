@@ -32,7 +32,7 @@
 
 |항목|사용 기술|
 |:---:|:---|
-노트북 환경 | Colab Notebook(MPS)
+노트북 환경 | Jupyter Notebook(MPS)
 개발환경 | Python 3.14.4
 모델학습 | PyTorch 2.13.0
 데이터셋 | BreastMNIST(224)
@@ -47,7 +47,7 @@ BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 �
 
 데이터셋은 총 780장으로 구성되어 있으며, 머신러닝을 위해 기본적으로 다음과 같은 형태로 분할되어 있다.
 
-<img src="README_img/N_samples_bySplit.png" width="370" height="300">
+<img src="README_img/N_samples_bySplit.png" width="500" height="400">
 
 - `train`: 546장
 - `val`: 78장
@@ -60,14 +60,14 @@ BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 �
 라벨은 악성 데이터에 초점을 맞추기 위해 benign(양성)을 0으로, malignant(악성)를 1로 직접 변경하였다.\
 이와 함께 각 라벨별 샘플 이미지와 데이터 수의 분포를 확인하면 다음과 같다.
 
-<img src="README_img/Sample_Images.png" width="220" height="300"> <img src="README_img/N_samples_byClass.png" width="370" height="300">
+<img src="README_img/Sample_Images.png" width="300" height="400"> <img src="README_img/N_samples_byClass.png" width="400" height="400">
 
 > 라벨이 malignant인 샘플 수가 약 27%, benign인 샘플 수가 약 73%로, 클래스 불균형이 매우 심한 데이터셋임을 확인할 수 있다.
 ---
 
 학습/검증/테스트로 분할된 데이터셋이 각각 균일한 클래스 분포를 갖는지 확인한다.
 
-<img src="README_img/Class_Proportion.png" width="450" height="360">
+<img src="README_img/Class_Proportion.png" width="500" height="400">
 
 앞서 말한대로 0과 1은 각각 benign, malignant를 의미하며, 각 클래스별로 학습/검증/테스트 데이터셋에서 차지하는 해당 클래스 샘플 수의 비율을 나타낸다.\
 학습/검증/테스트 데이터셋에서 모두 benign 약 73%, malignant 약 27%의 비율을 보이고 있으므로, 각 클래스가 모든 split에 균일하게 분할되었음을 확인할 수 있다.
@@ -128,7 +128,7 @@ train_transform = v2.Compose(
 
 
 
-
+API 설계, 기능 설계, 프론트/백엔드 구성, 서빙 구조
 
 
 
@@ -150,4 +150,6 @@ train_transform = v2.Compose(
 
 <img src="README_img/PR_ROC_Curve.png">
 
+
+완성된 웹 애플리케이션 동작 화면, 실제로 동작함을 보여주기, 구현된 기능 목록
 ## 4. 기대 효과
