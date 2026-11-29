@@ -16,12 +16,11 @@
 또한, 해당 모델을 사용자에게 서빙(Serving)할 수 있도록 API로 구현하여 최종적으로 웹 어플리케이션으로 동작할 수 있도록 한다.
 
 본 연구에서는 표준화된 의료 데이터셋을 확보하기 위해 **MedMNIST** 데이터셋을 활용하였다. [1]\
-**MedMNIST**는 2D 또는 3D 의료 영상 분류를 위한 대규모 오픈소스 데이터셋으로, 흉부 X-ray, 병리 영상, 초음파 등의 전처리된 다양한 모달리티 영상을 제공한다.\
-그 중에서도 유방 초음파 모달리티의 **BreastMNIST** 데이터셋을 선택한 이유는 다음과 같다.
-1) BreastMNIST는 데이터의 수가 780개로, 매우 적은 편에 속하기 때문에 전이학습의 효과를 크게 기대할 수 있으며, 빠른 반복 학습이 가능하다.
+**MedMNIST**는 2D 또는 3D 의료 영상 분류를 위한 대규모 오픈소스 데이터셋으로, 흉부 X-ray, 병리 영상, 초음파 등의 전처리된 다양한 모달리티 영상을 제공한다. 그 중에서도 유방 초음파 모달리티의 **BreastMNIST** 데이터셋을 선택한 이유는 다음과 같다.
+1) BreastMNIST는 데이터의 수가 780개로, 매우 적은 편에 속하기 때문에 전이학습의 효과를 기대할 수 있으며, 빠른 반복 학습이 가능하다.
 2) 악성 여부를 가리는 이진 분류 문제이므로 모델을 검증하고 평가지표를 해석하는 데 비교적 단순하다.
-3) BreastMNIST는 grayscale(1채널) 의료영상 데이터로, 이후에 사전학습 모델로 사용할 3채널의 ImageNet과 도메인 차이로 인한 전이학습의 효과를 추가로 확인해볼 수 있다.
-4) BreastMNIST에서 28x28, 64x64, 128x128, 224x224 크기의 다양한 해상도를 지원하므로 사전학습 모델에 따라 요구하는 업샘플링/다운샘플링 처리의 부담이 덜 하다.
+3) BreastMNIST는 grayscale(1채널) 의료영상 데이터로, 이후에 사전학습 모델로 사용할 3채널의 ImageNet 기반 모델과 도메인 차이로 인한 전이학습의 효과를 추가로 확인해볼 수 있다.
+4) BreastMNIST에서 28x28, 64x64, 128x128, 224x224 크기의 다양한 해상도를 지원하므로 사전학습 모델에 따라 요구하는 리사이즈 처리의 부담이 덜 하다.
 
 [1]: Yang, J. et al. (2023). MedMNIST v2 - A large-scale lightweight benchmark for 2D and 3D biomedical image classification. *Scientific Data, 10*, 41.
 
@@ -55,13 +54,13 @@ BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 �
 데이터 누수(Data Leakage) 방지와 MedMNIST 벤치마크와 성능 비교를 위해 그대로 진행하였다.
 ---
 
-모든 샘플은 지도학습(supervised learning)을 위한 라벨과 함께 제공되어 **Malignant(악성, 0)** 와 **Benign(양성, 1)** 두 가지 클래스로 분류된다.\
-라벨은 악성 데이터에 초점을 맞추기 위해 benign(양성)을 0으로, malignant(악성)를 1로 직접 변경하였다.\
+모든 샘플은 지도학습(supervised learning)을 위한 라벨과 함께 제공되어 **Malignant(악성, 0)** 와 **Benign(양성, 1)** 두 가지 클래스로 분류된다. 라벨은 악성 데이터에 초점을 맞추기 위해 benign(양성)을 0으로, malignant(악성)를 1로 직접 변경하였다.\
 이와 함께 각 라벨별 샘플 이미지와 데이터 수의 분포를 확인하면 다음과 같다.
 
-<img src="README_img/Sample_Images.png" width="300" height="400"> <img src="README_img/N_samples_byClass.png" width="400" height="400">
+<img src="README_img/Sample_Images.png" width="280" height="400"> <img src="README_img/N_samples_byClass.png" width="420" height="400">
 
-> 라벨이 malignant인 샘플 수가 약 27%, benign인 샘플 수가 약 73%로, 클래스 불균형이 매우 심한 데이터셋임을 확인할 수 있다.
+> 라벨이 malignant인 샘플 수가 약 27%, benign인 샘플 수가 약 73%로,\
+클래스 불균형이 매우 심한 데이터셋임을 확인할 수 있다.
 ---
 
 학습/검증/테스트로 분할된 데이터셋이 각각 균일한 클래스 분포를 갖는지 확인한다.
