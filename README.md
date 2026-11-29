@@ -133,14 +133,12 @@ train_transform = v2.Compose(
 ```
 
 ### 5) 모델 학습
-모델 학습은 총 두 단계로 진행된다.
-- Stage 1 : FC Layer만 학습
-- Stage 2 : FC Layer + Layer 4만 학습
-학습 데이터셋은 배치 하나당 16개의 샘플로 구성되어 있어(배치 크기:16), 한 epoch당 
+모델 학습은 전체적으로 두 단계로 진행하였다.
+- Stage 1 : FC Layer 학습
+- Stage 2 : FC Layer + Layer 4 학습
 
 
 ## 3. 연구 결과
-모델이 학습을 마친 후 학습곡선을 그려 확인해보면 다음과 같다.
 
 <img src="README_img/TrainCurve.png">
 
