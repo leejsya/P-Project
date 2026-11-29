@@ -44,8 +44,9 @@ Proxy | Nginx Proxy Manager
 BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 이미지를 cubic spline interpolation을 통해 224x224 크기로 다운샘플링한 데이터셋이다. 이 데이터셋은 정상, 양성, 약성의 세 가지 클래스로 분류되지만, 저해상도 이미지를 사용하기 때문에 정상과 양성을 양성으로 정의하여 이진 분류(양성/악성)로 단순화하였다.
 
 데이터셋은 총 780장으로 구성되어 있으며, 머신러닝을 위해 기본적으로 다음과 같은 형태로 분할되어 있다.
-
-<img src="README_img/N_samples_bySplit.png" width="500" height="400">
+<p align="center">
+    <img src="README_img/N_samples_bySplit.png" width="500" height="400">
+</p>
 
 - `train`: 546장
 - `val`: 78장
@@ -57,7 +58,9 @@ BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 �
 모든 샘플은 지도학습(supervised learning)을 위한 라벨과 함께 제공되어 **Malignant(악성, 0)** 와 **Benign(양성, 1)** 두 가지 클래스로 분류된다. 라벨은 악성 데이터에 초점을 맞추기 위해 benign(양성)을 0으로, malignant(악성)를 1로 직접 변경하였다.\
 이와 함께 각 라벨별 샘플 이미지와 데이터 수의 분포를 확인하면 다음과 같다.
 
-<img src="README_img/Sample_Images.png" width="280" height="400"> <img src="README_img/N_samples_byClass.png" width="420" height="400">
+<p align="center">
+    <img src="README_img/Sample_Images.png" width="280" height="400"> <img src="README_img/N_samples_byClass.png" width="420" height="400">
+</p>
 
 > 라벨이 malignant인 샘플 수가 약 27%, benign인 샘플 수가 약 73%로,\
 클래스 불균형이 매우 심한 데이터셋임을 확인할 수 있다.
@@ -65,7 +68,9 @@ BreastMNIST(224)는 원본 이미지 500x500 크기의 유방 초음파 영상 �
 
 학습/검증/테스트로 분할된 데이터셋이 각각 균일한 클래스 분포를 갖는지 확인한다.
 
-<img src="README_img/Class_Proportion.png" width="500" height="400">
+<p align="center">
+    <img src="README_img/Class_Proportion.png" width="500" height="400">
+</p>
 
 앞서 말한대로 0과 1은 각각 benign, malignant를 의미하며, 각 클래스별로 학습/검증/테스트 데이터셋에서 차지하는 해당 클래스 샘플 수의 비율을 나타낸다.\
 학습/검증/테스트 데이터셋에서 모두 benign 약 73%, malignant 약 27%의 비율을 보이고 있으므로, 각 클래스가 모든 split에 균일하게 분할되었음을 확인할 수 있다.
