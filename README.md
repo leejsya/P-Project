@@ -137,8 +137,24 @@ train_transform = v2.Compose(
 - Stage 1 : FC Layer 학습
 - Stage 2 : FC Layer + Layer 4 학습
 
+### 6) 모델 서빙 구조
+
+### 7) 웹 어플리케이션 설계
+
 
 ## 3. 연구 결과
+
+### 1) 학습 곡선
+
+### 2) 테스트 및 평가 지표 분석
+
+### 3) 모델 튜닝
+
+### 4) 모델 서빙 API 테스트
+
+### 5) 웹 어플리케이션 동작 
+
+### 6) 추가 기능 구현
 
 <img src="README_img/TrainCurve.png">
 
@@ -155,4 +171,7 @@ train_transform = v2.Compose(
 
 
 완성된 웹 애플리케이션 동작 화면, 실제로 동작함을 보여주기, 구현된 기능 목록
+
 ## 4. 기대 효과
+- 최종 모델의 아쉬운 성능
+- 
